@@ -10,23 +10,13 @@
 
 ## 使用模板
 
-### 使用 rifc 替换
+### 使用 gtpl 渲染
 
 1. 复制模板到新目录
-2. 修改 `rif.config.yaml` 中的变量值
-3. 运行替换：
+2. 运行渲染（gtpl 会提示输入变量）：
 
 ```bash
-# 设置环境变量（可选）
-export vitepress-docs=my-docs
-export SITE_TITLE="My Docs"
-export PROJECT_DESCRIPTION="My personal documentation"
-export GITHUB_USERNAME=johndoe
-export AUTHOR_NAME="John Doe"
-export SITE_BASE=/  # 或 /project-name/ 用于 GitHub Pages
-
-# 执行替换
-rifc
+gtpl apply
 ```
 
 ## 开发
@@ -60,7 +50,7 @@ pnpm preview
 ├── public/                  # 静态资源
 ├── .env                     # 环境变量（VITE_ 开头）
 ├── package.json
-└── rif.config.yaml          # 模板配置
+└── .gtpl.yaml               # 模板配置
 ```
 
 ## 添加内容

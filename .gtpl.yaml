@@ -1,0 +1,18 @@
+# gtpl manifest for the vitepress-docs template
+name: vitepress-docs
+
+delimiters: ["{{", "}}"]
+
+vars:
+  - name: project_name
+    prompt: "Docs site name (e.g. my-docs)"
+    from_dir: true
+  - name: description
+    prompt: "Site description"
+    required: true
+
+# Build artifacts and caches are copied verbatim.
+ignore:
+  - "node_modules"
+  - "dist"
+  - ".vitepress/cache"

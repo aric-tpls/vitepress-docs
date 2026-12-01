@@ -2,8 +2,8 @@
 layout: home
 
 hero:
-  name: 'vitepress-docs'
-  text: 'PROJECT_DESCRIPTION'
+  name: '{{.project_name}}'
+  text: '{{.description}}'
   actions:
     - theme: brand
       text: 开始使用

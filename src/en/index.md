@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: 'SITE_TITLE'
-  text: 'PROJECT_DESCRIPTION'
+  text: '{{.description}}'
   actions:
     - theme: brand
       text: Get Started
