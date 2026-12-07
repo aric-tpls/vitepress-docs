@@ -3,6 +3,16 @@ import { generateSidebar } from "vitepress-sidebar";
 import { VitePWA } from "vite-plugin-pwa";
 import { pwaConfig } from "./pwa.config";
 
+// vitepress-sidebar strips scanStartPath from generated links, but the real
+// routes keep that segment. Restore the prefix on every link.
+function withBase(items: any[], base: string): any[] {
+  return items.map((item) => ({
+    ...item,
+    ...(item.link ? { link: base + item.link } : {}),
+    ...(item.items ? { items: withBase(item.items, base) } : {}),
+  }));
+}
+
 // 使用 VitePress 的 loadEnv 加载环境变量
 // mode: '' 会加载 .env 文件（只加载 VITE_ 开头的变量）
 const env = loadEnv("", process.cwd());
@@ -46,7 +56,7 @@ export default defineConfig({
           { text: "规范", link: "/posts/standard/index.md" },
           { text: "事故", link: "/posts/incidents/index.md" },
         ],
-        sidebar: generateSidebar({
+        sidebar: withBase(generateSidebar({
           documentRootPath: "src",
           scanStartPath: "/posts",
           collapsed: false,
@@ -56,7 +66,7 @@ export default defineConfig({
           hyphenToSpace: true,
           excludePattern: ["README.md"],
           debugPrint: false,
-        }),
+        }), "/posts/"),
         search: {
           provider: "local",
           options: {
@@ -111,7 +121,7 @@ export default defineConfig({
           { text: "Standard", link: "/en/posts/standard/index.md" },
           { text: "Incidents", link: "/en/posts/incidents/index.md" },
         ],
-        sidebar: generateSidebar({
+        sidebar: withBase(generateSidebar({
           documentRootPath: "src/en",
           scanStartPath: "/posts",
           collapsed: false,
@@ -121,7 +131,7 @@ export default defineConfig({
           hyphenToSpace: true,
           excludePattern: ["README.md"],
           debugPrint: false,
-        }),
+        }), "/en/posts/"),
         search: {
           provider: "local",
           options: {
