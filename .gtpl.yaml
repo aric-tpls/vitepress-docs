@@ -11,6 +11,15 @@ vars:
   - name: description
     prompt: "Site description"
     required: true
+  - name: site_title
+    prompt: "Site title"
+    default: "{{.project_name}}"
+  - name: github_username
+    prompt: "GitHub username"
+    default: "afei"
+  - name: author_name
+    prompt: "Author name"
+    default: "afei"
 
 # Build artifacts and caches are copied verbatim.
 ignore:

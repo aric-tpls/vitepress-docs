@@ -14,8 +14,8 @@ export default defineConfig({
   head: [
     ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
   ],
-  title: "SITE_TITLE",
-  description: "PROJECT_DESCRIPTION",
+  title: "[[.site_title]]",
+  description: "[[.description]]",
   outDir: "./dist",
   vite: {
     plugins: [VitePWA(pwaConfig)],
@@ -24,8 +24,8 @@ export default defineConfig({
     root: {
       label: "简体中文",
       lang: "zh-CN",
-      title: "SITE_TITLE",
-      description: "PROJECT_DESCRIPTION",
+      title: "[[.site_title]]",
+      description: "[[.description]]",
       themeConfig: {
         logo: "/favicon.svg",
         lastUpdated: {
@@ -78,19 +78,19 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/GITHUB_USERNAME" },
+          { icon: "github", link: "https://github.com/[[.github_username]]" },
         ],
         footer: {
           message: "基于 MIT 许可发布",
-          copyright: "Copyright © 2019-present AUTHOR_NAME",
+          copyright: "Copyright © 2019-present [[.author_name]]",
         },
       },
     },
     en: {
       label: "English",
       lang: "en",
-      title: "SITE_TITLE",
-      description: "PROJECT_DESCRIPTION",
+      title: "[[.site_title]]",
+      description: "[[.description]]",
       themeConfig: {
         logo: "/favicon.svg",
         lastUpdated: {
@@ -143,11 +143,11 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/GITHUB_USERNAME" },
+          { icon: "github", link: "https://github.com/[[.github_username]]" },
         ],
         footer: {
           message: "Released under the MIT License.",
-          copyright: "Copyright © 2019-present AUTHOR_NAME",
+          copyright: "Copyright © 2019-present [[.author_name]]",
         },
       },
     },

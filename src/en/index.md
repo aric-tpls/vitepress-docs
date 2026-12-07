@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: 'SITE_TITLE'
+  name: '[[.site_title]]'
   text: '[[.description]]'
   actions:
     - theme: brand
@@ -10,7 +10,7 @@ hero:
       link: /posts/standard/index.md
     - theme: alt
       text: Github
-      link: https://github.com/GITHUB_USERNAME
+      link: https://github.com/[[.github_username]]
 
 features:
   - icon: 🎣
