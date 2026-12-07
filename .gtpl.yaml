@@ -21,6 +21,10 @@ vars:
     prompt: "Author name"
     default: "afei"
 
+# The committed sample becomes the real local env file on generation.
+rename:
+  ".env.local.sample": ".env.local"
+
 # Build artifacts and caches are copied verbatim.
 ignore:
   - "node_modules"
