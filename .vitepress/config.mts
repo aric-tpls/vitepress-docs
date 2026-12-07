@@ -1,16 +1,27 @@
-import { defineConfig, loadEnv } from "vitepress";
+import { defineConfig, loadEnv, type DefaultTheme } from "vitepress";
 import { generateSidebar } from "vitepress-sidebar";
 import { VitePWA } from "vite-plugin-pwa";
 import { pwaConfig } from "./pwa.config";
 
 // vitepress-sidebar strips scanStartPath from generated links, but the real
 // routes keep that segment. Restore the prefix on every link.
-function withBase(items: any[], base: string): any[] {
+function prefixItems(items: DefaultTheme.SidebarItem[], base: string): DefaultTheme.SidebarItem[] {
   return items.map((item) => ({
     ...item,
     ...(item.link ? { link: base + item.link } : {}),
-    ...(item.items ? { items: withBase(item.items, base) } : {}),
+    ...(item.items ? { items: prefixItems(item.items, base) } : {}),
   }));
+}
+
+function withBase(sidebar: DefaultTheme.Sidebar, base: string): DefaultTheme.Sidebar {
+  if (Array.isArray(sidebar)) return prefixItems(sidebar, base);
+  const out: DefaultTheme.SidebarMulti = {};
+  for (const [key, value] of Object.entries(sidebar)) {
+    out[key] = Array.isArray(value)
+      ? prefixItems(value, base)
+      : { ...value, items: prefixItems(value.items, base) };
+  }
+  return out;
 }
 
 // 使用 VitePress 的 loadEnv 加载环境变量
