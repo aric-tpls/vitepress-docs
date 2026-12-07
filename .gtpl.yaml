@@ -1,7 +1,8 @@
 # gtpl manifest for the vitepress-docs template
 name: vitepress-docs
 
-delimiters: ["{{", "}}"]
+# Vue/VitePress uses {{ }} and <<< snippet includes; keep gtpl tokens distinct.
+delimiters: ["[[", "]]"]
 
 vars:
   - name: project_name

@@ -2,8 +2,8 @@
 layout: home
 
 hero:
-  name: '{{.project_name}}'
-  text: '{{.description}}'
+  name: '[[.project_name]]'
+  text: '[[.description]]'
   actions:
     - theme: brand
       text: 开始使用
