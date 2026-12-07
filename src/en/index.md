@@ -7,7 +7,7 @@ hero:
   actions:
     - theme: brand
       text: Get Started
-      link: /en/posts/standard/index.md
+      link: /en/standard/index.md
     - theme: alt
       text: Github
       link: https://github.com/[[.github_username]]

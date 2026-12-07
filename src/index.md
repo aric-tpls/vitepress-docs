@@ -7,7 +7,7 @@ hero:
   actions:
     - theme: brand
       text: 开始使用
-      link: /posts/standard/index.md
+      link: /standard/index.md
     - theme: alt
       text: Github 主页
       link: https://github.com/afeiship

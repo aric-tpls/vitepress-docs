@@ -1,28 +1,7 @@
-import { defineConfig, loadEnv, type DefaultTheme } from "vitepress";
+import { defineConfig, loadEnv } from "vitepress";
 import { generateSidebar } from "vitepress-sidebar";
 import { VitePWA } from "vite-plugin-pwa";
 import { pwaConfig } from "./pwa.config";
-
-// vitepress-sidebar strips scanStartPath from generated links, but the real
-// routes keep that segment. Restore the prefix on every link.
-function prefixItems(items: DefaultTheme.SidebarItem[], base: string): DefaultTheme.SidebarItem[] {
-  return items.map((item) => ({
-    ...item,
-    ...(item.link ? { link: base + item.link } : {}),
-    ...(item.items ? { items: prefixItems(item.items, base) } : {}),
-  }));
-}
-
-function withBase(sidebar: DefaultTheme.Sidebar, base: string): DefaultTheme.Sidebar {
-  if (Array.isArray(sidebar)) return prefixItems(sidebar, base);
-  const out: DefaultTheme.SidebarMulti = {};
-  for (const [key, value] of Object.entries(sidebar)) {
-    out[key] = Array.isArray(value)
-      ? prefixItems(value, base)
-      : { ...value, items: prefixItems(value.items, base) };
-  }
-  return out;
-}
 
 // 使用 VitePress 的 loadEnv 加载环境变量
 // mode: '' 会加载 .env 文件（只加载 VITE_ 开头的变量）
@@ -62,24 +41,21 @@ export default defineConfig({
         },
         nav: [
           { text: "首页", link: "/" },
-          { text: "组件", link: "/posts/components/index.md" },
-          { text: "Utils", link: "/posts/utils/index.md" },
-          { text: "规范", link: "/posts/standard/index.md" },
-          { text: "事故", link: "/posts/incidents/index.md" },
+          { text: "组件", link: "/components/" },
+          { text: "Utils", link: "/utils/" },
+          { text: "规范", link: "/standard/" },
+          { text: "事故", link: "/incidents/" },
         ],
-        sidebar: {
-          "/posts/": withBase(generateSidebar({
-            documentRootPath: "src",
-            scanStartPath: "/posts",
-            collapsed: false,
-            capitalizeFirst: true,
-            useTitleFromFileHeading: true,
-            useTitleFromFrontmatter: true,
-            hyphenToSpace: true,
-            excludePattern: ["README.md"],
-            debugPrint: false,
-          }), "/posts/"),
-        },
+        sidebar: generateSidebar({
+          documentRootPath: "src",
+          collapsed: false,
+          capitalizeFirst: true,
+          useTitleFromFileHeading: true,
+          useTitleFromFrontmatter: true,
+          hyphenToSpace: true,
+          excludePattern: ["README.md"],
+          debugPrint: false,
+        }),
         search: {
           provider: "local",
           options: {
@@ -129,14 +105,13 @@ export default defineConfig({
         },
         nav: [
           { text: "Home", link: "/en/" },
-          { text: "Components", link: "/en/posts/components/index.md" },
-          { text: "Utils", link: "/en/posts/utils/index.md" },
-          { text: "Standard", link: "/en/posts/standard/index.md" },
-          { text: "Incidents", link: "/en/posts/incidents/index.md" },
+          { text: "Components", link: "/en/components/" },
+          { text: "Utils", link: "/en/utils/" },
+          { text: "Standard", link: "/en/standard/" },
+          { text: "Incidents", link: "/en/incidents/" },
         ],
-        sidebar: withBase(generateSidebar({
+        sidebar: generateSidebar({
           documentRootPath: "src/en",
-          scanStartPath: "/posts",
           collapsed: false,
           capitalizeFirst: true,
           useTitleFromFileHeading: true,
@@ -144,7 +119,7 @@ export default defineConfig({
           hyphenToSpace: true,
           excludePattern: ["README.md"],
           debugPrint: false,
-        }), "/en/posts/"),
+        }),
         search: {
           provider: "local",
           options: {
