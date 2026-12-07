@@ -41,7 +41,7 @@ pnpm preview
 ├── .vitepress/              # VitePress 配置
 │   ├── config.mts           # 主配置文件
 │   ├── pwa.config.ts        # PWA 配置
-│   └── theme/               # 自定义主题
+│   └── theme/               # 自定义主题（含 PwaUpdatePrompt.vue）
 ├── src/                     # 文档源目录
 │   ├── posts/               # 中文文档
 │   ├── en/posts/            # 英文文档
@@ -64,6 +64,10 @@ pnpm preview
 - 导航菜单
 - 主题设置
 - 社交链接
+
+### PWA 更新提示
+
+模板已内置 `PwaUpdatePrompt`（`.vitepress/theme/PwaUpdatePrompt.vue`），采用微云风格卡片，发现新版本时弹出中英文更新提示。PWA 采用 `registerType: 'prompt'` + `injectRegister: null`，注册与更新由组件内的 `useRegisterSW` 接管。组件已挂在 `.vitepress/theme/index.ts` 的 `layout-bottom` 插槽，无需额外配置。
 
 编辑 `.env` 配置部署路径：
 ```

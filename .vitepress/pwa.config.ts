@@ -1,7 +1,9 @@
 import type { VitePWAOptions } from 'vite-plugin-pwa'
 
 export const pwaConfig: Partial<VitePWAOptions> = {
-  registerType: 'autoUpdate',
+  // 由 PwaUpdatePrompt 组件通过 useRegisterSW 接管注册与更新，避免自动刷新
+  registerType: 'prompt',
+  injectRegister: null,
   includeAssets: ['favicon.svg'],
   manifest: {
     name: 'SITE_TITLE',
