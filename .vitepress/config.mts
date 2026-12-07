@@ -67,17 +67,19 @@ export default defineConfig({
           { text: "规范", link: "/posts/standard/index.md" },
           { text: "事故", link: "/posts/incidents/index.md" },
         ],
-        sidebar: withBase(generateSidebar({
-          documentRootPath: "src",
-          scanStartPath: "/posts",
-          collapsed: false,
-          capitalizeFirst: true,
-          useTitleFromFileHeading: true,
-          useTitleFromFrontmatter: true,
-          hyphenToSpace: true,
-          excludePattern: ["README.md"],
-          debugPrint: false,
-        }), "/posts/"),
+        sidebar: {
+          "/posts/": withBase(generateSidebar({
+            documentRootPath: "src",
+            scanStartPath: "/posts",
+            collapsed: false,
+            capitalizeFirst: true,
+            useTitleFromFileHeading: true,
+            useTitleFromFrontmatter: true,
+            hyphenToSpace: true,
+            excludePattern: ["README.md"],
+            debugPrint: false,
+          }), "/posts/"),
+        },
         search: {
           provider: "local",
           options: {
